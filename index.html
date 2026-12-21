@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1b20">
+  <title>AutoPiano · Bach or Liszt? — Àlex Martos Teixidó</title>
+  <meta name="description" content="A pianist, a table and a camera. Watch two pieces emerge from finger movements, then replay the recogniser in your browser.">
+  <meta property="og:title" content="AutoPiano · Bach or Liszt?">
+  <meta property="og:description" content="I played on a table. Can you identify the music before the piano comes in?">
+  <meta property="og:image" content="https://arekusumt.github.io/autopiano/media/cover.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arekusumt.github.io/autopiano/">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/scores.js"></script>
+  <script defer src="src/matcher.js"></script>
+  <script defer src="src/features.js"></script>
+  <script defer src="src/follow.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#film"><img src="mark.svg" width="38" height="38" alt="">AutoPiano</a>
+  <nav aria-label="Main"><a href="#experiment">Experiment</a><a href="#method">Method</a><a href="https://github.com/Arekusumt/autopiano">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="wrap hero" id="film">
+    <div class="story">
+      <div class="kicker"><i></i> Computer vision &amp; music</div>
+      <h1>Bach <em>or</em><br> Liszt<span>?</span></h1>
+      <p class="lead">I played two pieces on a bare table. Listen to the taps. Can you name each piece before the piano comes in?</p>
+      <div class="actions">
+        <button id="play" class="main"><span class="icon" aria-hidden="true"></span><span id="playLabel">Play film</span><span class="time" id="length">0:31</span></button>
+        <a class="jump" href="#experiment">Run the matcher ↓</a>
+      </div>
+      <div class="author">A project by <a href="https://github.com/Arekusumt">Àlex Martos Teixidó</a> · Pianist</div>
+    </div>
+    <div class="screen">
+      <video id="filmPlayer" aria-label="AutoPiano recognition film, Bach and Liszt" playsinline controls preload="none" poster="media/AutoPiano.jpg" src="media/AutoPiano.mp4">
+        <track kind="captions" label="English" srclang="en" src="media/film.vtt">
+        <a href="media/AutoPiano.mp4">Watch the film</a>
+      </video>
+      <div class="caption"><span id="filmName">Recognition film</span><span>Sound on <b>♪</b></span></div>
+    </div>
+    <div class="playlist" aria-label="Video selection">
+      <a href="#film" data-film="AutoPiano" aria-current="true">Film <span>Both pieces</span></a>
+      <a href="#bach1" data-film="bach1">Bach <span>Take 1</span></a>
+      <a href="#bach2" data-film="bach2">Bach <span>Take 2</span></a>
+      <a href="#liszt1" data-film="liszt1">Liszt <span>Take 1</span></a>
+      <a href="#liszt2" data-film="liszt2">Liszt <span>Take 2</span></a>
+    </div>
+  </section>
+  <section class="paper" id="experiment">
+    <div class="wrap">
+      <div class="kicker">01 &nbsp; / &nbsp; Recognition</div>
+      <h2>What gave it away<em>?</em></h2>
+      <p class="intro">Try the same recording twice. Switch off the taps to see what the hands alone reveal. Each run compares one take with the other three, using features extracted from the original recordings.</p>
+      <div class="bench">
+        <div class="controls">
+          <div class="line"><label for="query">Recording</label>
+            <select id="query"><option value="1">A</option><option value="2">B</option><option value="0">C</option><option value="3">D</option></select>
+          </div>
+          <label class="check"><input type="checkbox" checked id="audio"> Include tap intensity</label>
+          <button class="main" id="run">Run recognition <span aria-hidden="true">→</span></button>
+          <p>Computed here in JavaScript. No camera, microphone or upload required.</p>
+        </div>
+        <div class="lab">
+          <div class="line"><span class="mono" id="status" role="status">Ready to match</span><output id="clock">0.0 s</output></div>
+          <canvas width="1120" height="288" id="signal" aria-label="Normalised positions of ten fingertips over time and movement across twelve image regions"></canvas>
+          <div class="legend"><span>Left hand</span><span>Right hand</span><span>Motion</span></div>
+          <div class="results">
+            <div class="pair"><span>Bach</span><strong id="bach">—</strong></div>
+            <div class="pair"><span>Liszt</span><strong id="liszt">—</strong></div>
+            <div class="pair"><span>Clear wins</span><strong id="wins">0 / 3</strong></div>
+          </div>
+          <div class="hint" id="hint">Lower distance means a closer match. Three clear wins trigger a decision.</div>
+          <a id="reveal" href="#film" hidden>Watch this take ↑</a>
+        </div>
+      </div>
+      <p class="small">In this four-take pilot the winning piece and decision time stayed the same with or without tap intensity. The distance scores changed. A new pianist and unfamiliar music would be a much harder test.</p>
+    </div>
+  </section>
+  <section class="wrap method" id="method">
+    <div class="kicker">02 &nbsp; / &nbsp; Inside the instrument</div>
+    <h2>From gesture to <em>sound.</em></h2>
+    <div class="steps">
+      <article><span>01</span><h3>Observe</h3><p>Every 100 ms, the prototype records relative fingertip positions, how movement spreads across the image and the intensity of any tap. The table gives no piano pitches.</p></article>
+      <article><span>02</span><h3>Recognise</h3><p>Dynamic time warping lets a phrase stretch or compress. The closest performance of each piece competes as more of the opening arrives. A small or ambiguous lead keeps the system listening.</p></article>
+      <article><span>03</span><h3>Perform</h3><p>The score supplies the pitches. Taps and movement guide timing and dynamics. The films use hand-adjusted timing anchors, sampled piano and simulated sustain. The performance audio was rendered offline.</p></article>
+    </div>
+    <div class="notes">
+      <div><h3>Listening guide</h3><p>The 31-second film opens with Bach’s Prelude in C major, BWV 846. Around 0:13, watch the left hand move to a wider pattern in Liszt’s <i>Liebestraum</i> No. 3. In each section the piano joins after the match. The four full takes start with piano from the first note.</p></div>
+      <div><h3>My role</h3><p>I’m a professional pianist. I chose the repertoire, performed the takes and directed the musical and technical design. I used AI coding tools to implement and test the prototype. The <a href="https://github.com/Arekusumt/autopiano#reproduce-the-result">public tests</a> show what the recogniser can do with these four recordings.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/Arekusumt">Àlex Martos Teixidó ↗</a><a href="https://github.com/Arekusumt/autopiano/blob/main/CREDITS.md">Piano samples &amp; credits ↗</a><a href="#film">Back to film ↑</a></footer>
+</body></html>
