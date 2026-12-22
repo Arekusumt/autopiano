@@ -2,6 +2,18 @@
 
 [Watch the original demo](https://arekusumt.github.io/autopiano/) · [Read the method](METHOD.md) · [Run the checks](README.md#reproduce-the-result)
 
+## Contact · Which of these touches are notes?
+
+![Eight seconds of Bach. 39 attacks were played. The current tracker finds 34 and adds 19 false ones. The new detector finds 38 and adds 2.](research/contact/docs/eight-seconds.svg)
+
+The contact tracker described further down plays notes I never meant and loses quiet ones. A second detector now weighs what the camera sees against what the microphone hears. I kept the eleven excerpts of session 02 aside, froze the code and ran both detectors on them once.
+
+**The share of attacks found and placed within 50 ms, balanced against false ones, rose from 74 % to 96 % (F1).** In the pause between bars four and five of Bach, with both hands in view, the current tracker played three notes. The new detector stayed silent.
+
+Two results went against me. In a quiet room the microphone alone does slightly better, at 98 %. And I still cannot say how often a resting hand triggers a note, because my hands were in view for only nine seconds between excerpts. The next recording is designed to measure that.
+
+[Method, failures and full table](research/contact/README.md) · [Try both detectors in your browser](https://arekusumt.github.io/autopiano/research/contact/)
+
 ## Session 02 · What happens when I stop playing?
 
 In the fourth bar of Bach I kept my hands almost still. There were **3.69 seconds between the last tap and the next one**. A score player can carry on through that gap. An instrument has to wait for me.
