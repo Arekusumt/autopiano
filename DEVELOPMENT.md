@@ -14,6 +14,10 @@ Two results went against me. In a quiet room the microphone alone does slightly 
 
 The detector also corrected me. It played five notes where I had marked rest. Two of them were the opening of the first Bach, which I had marked almost a second late.
 
+Then I labelled 44 moments without knowing which detector they came from. In seven of the eight false notes sampled from the current tracker, my finger was lifting. From above, a finger that strikes gets shorter and one that lifts gets longer. Teaching that rule to the current tracker cut its false notes from 513 to 124, but it also lost more quiet ones. It stays switched off until I have heard both.
+
+The labels also set the next problem. The new detector finds the moment and the hand, but it named the finger I had confirmed in only 7 of 11 strikes.
+
 [Method, failures and full table](research/contact/README.md) · [Try both detectors in your browser](https://arekusumt.github.io/autopiano/research/contact/)
 
 ## Session 02 · What happens when I stop playing?
