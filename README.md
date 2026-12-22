@@ -14,7 +14,7 @@ I’m [Àlex Martos Teixidó](https://github.com/Arekusumt), a professional pian
 
 **[Development log · A pause in Bach, a false match in Chopin](DEVELOPMENT.md)** — I tried eleven excerpts in a new recording. One Chopin étude fooled the matcher. Requiring better evidence helped, at the cost of a slower decision. The log includes timings, failure cases and the first tests of finger contact.
 
-**[New experiment · Which of these touches are notes?](research/contact/README.md)** — A finger that rests, hovers or plays looks much the same from above. A second detector weighs the picture against the sound. On eleven excerpts it had never seen, F1 rose from 74 % to 96 %.
+**[New experiment · Which of these touches are notes?](research/contact/README.md)** — A finger that rests, hovers or plays looks much the same from above. A second detector weighs the picture against the sound. On eleven excerpts it had never seen, F1 rose from 74 % to 96 %. The strictest setting of the current detector reaches 85 %.
 
 In Bach, watch the small repeating pattern of the right hand. In Liszt, watch how far the left hand travels between the bass and the inner voice. In the short film you hear the table first. The piano enters when the recogniser has made a decision.
 

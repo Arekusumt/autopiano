@@ -8,9 +8,11 @@
 
 The contact tracker described further down plays notes I never meant and loses quiet ones. A second detector now weighs what the camera sees against what the microphone hears. I kept the eleven excerpts of session 02 aside, froze the code and ran both detectors on them once.
 
-**The share of attacks found and placed within 50 ms, balanced against false ones, rose from 74 % to 96 % (F1).** In the pause between bars four and five of Bach, with both hands in view, the current tracker played three notes. The new detector stayed silent.
+**The share of attacks found and placed within 50 ms, balanced against false ones, rose from 74 % to 96 % (F1).** If the current tracker also demands a knock before it plays, it reaches 85 %. In the pause between bars four and five of Bach, with both hands in view, the current tracker played three notes. The new detector stayed silent.
 
 Two results went against me. In a quiet room the microphone alone does slightly better, at 98 %. And I still cannot say how often a resting hand triggers a note, because my hands were in view for only nine seconds between excerpts. The next recording is designed to measure that.
+
+The detector also corrected me. It played five notes where I had marked rest. Two of them were the opening of the first Bach, which I had marked almost a second late.
 
 [Method, failures and full table](research/contact/README.md) · [Try both detectors in your browser](https://arekusumt.github.io/autopiano/research/contact/)
 
