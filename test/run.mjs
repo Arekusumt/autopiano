@@ -5,6 +5,8 @@ import '../src/features.js';
 import '../src/follow.js';
 import './matcher.test.js';
 import './takes.test.js';
+import './contact.test.mjs';
+import './cautious.test.mjs';
 
 console.log(matcherTests.length, 'score and matcher checks passed');
 const expected = [7.5, 6, 5.7, 5.7];

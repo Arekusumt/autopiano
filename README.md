@@ -10,6 +10,8 @@ I’m [Àlex Martos Teixidó](https://github.com/Arekusumt), a professional pian
 
 ## Listen for the difference
 
+**[Development log · A pause in Bach, a false match in Chopin](DEVELOPMENT.md)** — I tried eleven excerpts in a new recording. One Chopin étude fooled the matcher. Requiring better evidence helped, at the cost of a slower decision. The log includes timings, failure cases and the first tests of finger contact.
+
 In Bach, watch the small repeating pattern of the right hand. In Liszt, watch how far the left hand travels between the bass and the inner voice. In the short film you hear the table first. The piano enters when the recogniser has made a decision.
 
 | Performance | Score excerpt | Full performances with piano |
@@ -43,7 +45,7 @@ I recorded each opening twice and excluded the query itself on every run. Each c
 
 **All four takes matched.** Removing tap intensity changed the distances while leaving the decisions and their timing unchanged. That makes the visual signal worth investigating further. Four recordings of one pianist, in one setup, with parameters tuned on those recordings, cannot establish performance on new players or unfamiliar pieces.
 
-The next test I would run is to freeze the matcher, record a different pianist and add pieces outside the library. I would measure false identifications and time to decision separately, including how often the system correctly stays silent.
+The [next experiment](DEVELOPMENT.md) added unfamiliar music and improvisation. Testing with a different pianist is still open.
 
 ## Reproduce the result
 
