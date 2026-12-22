@@ -10,11 +10,13 @@
 
 I’m [Àlex Martos Teixidó](https://github.com/Arekusumt), a professional pianist studying Mathematics and Physics Engineering. When I practise away from a piano, my hands still know where the next phrase goes. I wanted to find out how much of that music a camera could recover.
 
+## Latest results
+
+**[New experiment · Which of these touches are notes?](research/contact/README.md)** From above, a finger that rests, hovers or plays looks much the same, so the instrument sometimes plays notes I never meant. A new detector, proposed and written by Claude Code under my direction, weighs the picture against the sound. In eleven recorded excerpts that neither detector had been tuned on, **it found 1,216 of 1,273 attacks (the starts of notes or chords) and added 52 false ones. The current detector found 1,054 and added 513**, or 943 and 9 when it also demands a knock. While I play in a quiet room the microphone alone still does slightly better, and the new detector has not been played live yet. [Try both in your browser](https://arekusumt.github.io/autopiano/research/contact/).
+
+**[Development log · A pause in Bach, a false match in Chopin](DEVELOPMENT.md#session-02--what-happens-when-i-stop-playing)** — I tried eleven excerpts in a new recording. One Chopin étude fooled the matcher. Requiring better evidence helped, at the cost of a slower decision. The log includes timings, failure cases and the first tests of finger contact.
+
 ## Listen for the difference
-
-**[Development log · A pause in Bach, a false match in Chopin](DEVELOPMENT.md)** — I tried eleven excerpts in a new recording. One Chopin étude fooled the matcher. Requiring better evidence helped, at the cost of a slower decision. The log includes timings, failure cases and the first tests of finger contact.
-
-**[New experiment · Which of these touches are notes?](research/contact/README.md)** — A finger that rests, hovers or plays looks much the same from above. A second detector weighs the picture against the sound. On eleven excerpts it had never seen, F1 rose from 74 % to 96 %. The strictest setting of the current detector reaches 85 %.
 
 In Bach, watch the small repeating pattern of the right hand. In Liszt, watch how far the left hand travels between the bass and the inner voice. In the short film you hear the table first. The piano enters when the recogniser has made a decision.
 
@@ -49,7 +51,7 @@ I recorded each opening twice and excluded the query itself on every run. Each c
 
 **All four takes matched.** Removing tap intensity changed the distances while leaving the decisions and their timing unchanged. That makes the visual signal worth investigating further. Four recordings of one pianist, in one setup, with parameters tuned on those recordings, cannot establish performance on new players or unfamiliar pieces.
 
-The [next experiment](DEVELOPMENT.md) added unfamiliar music and improvisation. Testing with a different pianist is still open.
+The [next experiment](DEVELOPMENT.md#session-02--what-happens-when-i-stop-playing) added unfamiliar music and improvisation. Testing with a different pianist is still open.
 
 ## Reproduce the result
 

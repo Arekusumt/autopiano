@@ -2,21 +2,23 @@
 
 [Watch the original demo](https://arekusumt.github.io/autopiano/) · [Read the method](METHOD.md) · [Run the checks](README.md#reproduce-the-result)
 
+I play, set the questions and judge the results. AI coding agents propose methods and write and run the code under my direction.
+
 ## Contact · Which of these touches are notes?
 
 ![Eight seconds of Bach. 39 attacks were played. The current tracker finds 34 and adds 19 false ones. The new detector finds 38 and adds 2.](research/contact/docs/eight-seconds.svg)
 
-The contact tracker described further down plays notes I never meant and loses quiet ones. A second detector now weighs what the camera sees against what the microphone hears. I kept the eleven excerpts of session 02 aside, froze the code and ran both detectors on them once.
+The contact tracker decides when a finger has struck the table. It is described further down. It plays notes I never meant and loses quiet ones. A second detector now weighs what the camera sees against what the microphone hears. The eleven excerpts of session 02 had already helped me tune the title matcher, but neither contact detector had been adjusted on them. The code was frozen and both ran on them once.
 
-**The share of attacks found and placed within 50 ms, balanced against false ones, rose from 74 % to 96 % (F1).** If the current tracker also demands a knock before it plays, it reaches 85 %. In the pause between bars four and five of Bach, with both hands in view, the current tracker played three notes. The new detector stayed silent.
+**Of 1,273 attacks, the new detector found 1,216 and added 52 false ones. The current tracker found 1,054 and added 513.** In a single score that balances both kinds of error (F1), that is 96 % against 74 %. If the current tracker also demands a knock before it plays, it reaches 85 %. In the long pause after the fourth bar of Bach, with both hands in view, the current tracker played three notes. The new detector stayed silent.
 
-Two results went against me. In a quiet room the microphone alone does slightly better, at 98 %. And I still cannot say how often a resting hand triggers a note, because my hands were in view for only nine seconds between excerpts. The next recording is designed to measure that.
+Three results went against the new detector. While I play in a quiet room the microphone alone does slightly better, at 98 %. The target for rest was less than one false note per minute, and it was missed. The detector played three more, not counted above, in the 75 seconds without music. My hands were in view for only nine of those seconds, so I still cannot say how often a resting hand triggers a note. And a late picture weakens it. With another recording laid over my resting hands it played 1 % of the foreign knocks, but 32 % when the picture came 40 ms late, as from a live camera. It has never been played live. The next recording is designed to measure rest.
 
-The detector also corrected me. It played five notes where I had marked rest. Two of them were the opening of the first Bach, which I had marked almost a second late.
+The run exposed a mistake in the reference too. In those 75 seconds the detector had in fact played five notes. The other two were real, the opening of the first Bach, which the alignment with the score had placed almost a second late.
 
-Then I labelled 44 moments without knowing which detector they came from. In seven of the eight false notes sampled from the current tracker, my finger was lifting. From above, a finger that strikes gets shorter and one that lifts gets longer. Teaching that rule to the current tracker cut its false notes from 513 to 124, but it also lost more quiet ones. It stays switched off until I have heard both.
+Then I labelled 44 moments without knowing which detector they came from. Each clip marked one finger. In seven of the eight false notes sampled from the current tracker, that finger was lifting, although it was never the one the tracker had played. From above, a finger that strikes gets shorter and one that lifts gets longer. Teaching the tracker to ask for that shortening, with its sensitivity at the highest, cut its false notes on the same excerpts from 513 to 124. It also lost more quiet ones. The rule stays switched off until I have heard both.
 
-The labels also set the next problem. The new detector finds the moment and the hand, but it named the finger I had confirmed in only 7 of 11 strikes.
+The labels also set the next problem. I had confirmed the finger in 14 strikes. On the recording the new detector played 11 of them, always with the correct hand, but it named that finger in only 7. In Bach, where every attack is a single note, one in seven of its correct attacks also named a second finger.
 
 [Method, failures and full table](research/contact/README.md) · [Try both detectors in your browser](https://arekusumt.github.io/autopiano/research/contact/)
 
