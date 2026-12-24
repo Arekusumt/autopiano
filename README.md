@@ -12,7 +12,7 @@ I’m [Àlex Martos Teixidó](https://github.com/Arekusumt), a professional pian
 
 ## Latest results
 
-**[New experiment · Which of these touches are notes?](research/contact/README.md)** From above, a finger that rests, hovers or plays looks much the same, so the instrument sometimes plays notes I never meant. A new detector, proposed and written by Claude Code under my direction, weighs the picture against the sound. In eleven recorded excerpts that neither detector had been tuned on, **it found 1,216 of 1,273 attacks (the starts of notes or chords) and added 52 false ones. The current detector found 1,054 and added 513**, or 943 and 9 when it also demands a knock. While I play in a quiet room the microphone alone still does slightly better, and the new detector has not been played live yet. [Try both in your browser](https://arekusumt.github.io/autopiano/research/contact/).
+**[Separate experiment · Which of these touches are notes?](https://github.com/Arekusumt/autopiano-contact)** From above, a finger that rests, hovers or plays looks much the same, so the instrument sometimes plays notes I never meant. An experimental detector that weighs the picture against the sound now has its own repository, with its results and its failures. The instrument here does not use it. [Try it in your browser](https://arekusumt.github.io/autopiano-contact/).
 
 **[Development log · A pause in Bach, a false match in Chopin](DEVELOPMENT.md#session-02--what-happens-when-i-stop-playing)** — I tried eleven excerpts in a new recording. One Chopin étude fooled the matcher. Requiring better evidence helped, at the cost of a slower decision. The log includes timings, failure cases and the first tests of finger contact.
 

@@ -16,7 +16,3 @@ jobs:
           node-version: 22
       - name: Piece recognition and current contact tracker
         run: node test/run.mjs
-      - name: Experimental contact detector
-        run: node research/contact/run.mjs
-      - name: Every synthetic gesture through both detectors
-        run: node research/contact/bench/scenes.mjs

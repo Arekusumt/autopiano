@@ -14,7 +14,7 @@
 
 The reference implementation is [src/contact.js](src/contact.js). Call `update(hands, seconds, peak, sensitivity, requireTap)` once per observed frame. The method returns attacks, releases, per-finger state and a transient flag. The peak is the maximum absolute high-passed microphone amplitude since the last frame. Seconds must increase monotonically.
 
-Experiment in a separate branch under `research/contact/`. Keep the original browser demo and baseline unchanged so that reviewers can reproduce both. Start by running `node test/run.mjs`. Include a single command for the new experiment, synthetic fixtures and a before/after table. Keep recordings, landmarks and machine-specific paths outside the public tree.
+Experiment in a separate repository, [autopiano-contact](https://github.com/Arekusumt/autopiano-contact). Keep the original browser demo and baseline unchanged so that reviewers can reproduce both. Start by running `node test/run.mjs`. Include a single command for the new experiment, synthetic fixtures and a before/after table. Keep recordings, landmarks and machine-specific paths outside the public tree.
 
 ## Audition
 
